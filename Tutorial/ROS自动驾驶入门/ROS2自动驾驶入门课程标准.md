@@ -17,12 +17,12 @@
 
 课程对接岗位的典型工作任务：
 
-| 岗位 | 典型工作任务 | 对应模块 |
-|---|---|---|
-| 无人车装调技师 | 传感器安装、CAN 联调、整车通电测试、参数配置 | M3、M4、M5、M6 |
-| 无人车运维技师 | 地图采集与更新、定位失效处置、路径与避障参数维护 | M7、M8、M9、M10 |
-| 无人车测试员 | 交付验收、功能验证、故障复现与记录 | M11、M12 |
-| 现场安全员 | 作业区布置、急停值守、限速与清场 | M0 及全部实操模块 |
+| 岗位           | 典型工作任务                                     | 对应模块          |
+| -------------- | ------------------------------------------------ | ----------------- |
+| 无人车装调技师 | 传感器安装、CAN 联调、整车通电测试、参数配置     | M3、M4、M5、M6    |
+| 无人车运维技师 | 地图采集与更新、定位失效处置、路径与避障参数维护 | M7、M8、M9、M10   |
+| 无人车测试员   | 交付验收、功能验证、故障复现与记录               | M11、M12          |
+| 现场安全员     | 作业区布置、急停值守、限速与清场                 | M0 及全部实操模块 |
 
 ### 1.2 设计思路
 
@@ -34,10 +34,10 @@
 
 ### 1.3 与前序、后续课程衔接
 
-| 关系 | 课程 | 支撑内容 |
-|---|---|---|
+| 关系 | 课程                                                    | 支撑内容                           |
+| ---- | ------------------------------------------------------- | ---------------------------------- |
 | 前序 | Linux 基础、C/Python 程序设计、汽车电工电子、传感器技术 | 终端操作、代码阅读、CAN 与串口认知 |
-| 后续 | 无人车运维综合实训、智能网联汽车装调考证 | 建图导航、故障诊断、交付验收 |
+| 后续 | 无人车运维综合实训、智能网联汽车装调考证                | 建图导航、故障诊断、交付验收       |
 
 ---
 
@@ -50,23 +50,14 @@
 ### 2.2 分目标
 
 1. 能详细阅读《无人车交付验收单》《整车接口图》和《安全作业规范》，与教师及客户方围绕作业内容、场地条件和交付要求进行沟通，准确获取车型、接口、限速、交付时间与验收标准等关键信息，按点检表完成整车点检、六类接口标注、作业区布置与急停演练，提交零漏项的接口标注图、现场布置记录与安全交底记录，急停响应不超过 3 s，具备规范意识、安全意识与沟通协作能力。
-
 2. 能依据《工控机部署手册》、Ubuntu 22.04 与 ROS 2 Humble 安装说明及本工作空间源码，按部署流程完成系统检查、依赖安装、`colcon build` 与环境变量配置，做到编译零失败、关键功能包可检索、新终端无需手动 source 即可运行，并能处理至少 2 类依赖或编译错误，具备信息收集、自主学习和严谨细致的职业素养。
-
 3. 能依据雷达驱动说明、`yhs_tutorials` 示例源码与《感知链路点检表》，启动驱动与订阅节点，观察节点图、话题频率与 QoS，绘制 `nvilidar_ros2_node→/scan→lidar_pkg_node` 链路图并记录频率与有效点数，完成示例代码修改与 bag 录制回放，具备数据留痕、质量意识和团队协作能力。
-
 4. 能依据底盘 CAN 通信手册、`yhs_can_interfaces` 接口定义与《里程计标定作业指导书》，配置 `can0`、核对上下行报文、启动驱动并完成速度指令验证与里程计标定，做到 CAN 状态正常、直线 1 m 误差 ≤ 5%、转向 90° 误差 ≤ 5°、0.2 m/s 限速修改生效，具备安全底线、接线规范意识和数据真实性素养。
-
 5. 能依据 nvilidar 与串口 IMU 手册、车型 URDF 和实测安装尺寸，完成设备名与波特率配置、角度与量程调整、静态 TF 标定及多车型模型核验，做到 `/scan` ≥ 5 Hz 且有效点 ≥ 300、`/imu_data` 50~100 Hz、TF 与实测偏差 ≤ 10 mm、模型与实车一致，具备精密装调、防静电规范、交付一致性和复核习惯。
-
 6. 能依据《整机开机 SOP》、`yhs_nav2.launch.py` 与参数文件，按顺序启动感知、底盘、定位与导航节点，核查节点生命周期与参数注入结果，做到 3 min 内完成启动、Nav2 服务器 ≥ 9 个、抽查节点均为 active，并能说明建图与导航入口的 `use_tf` 差异，具备标准作业、时间管理和文档规范意识。
-
 7. 能依据库区平面图、《建图任务书》与 `dgt_mini.lua` 参数说明，规划闭环采集路线，以不超过 0.2 m/s 的速度完成 Cartographer 建图、参数对照与 Gmapping 对比，交付闭合误差 ≤ 0.1 m 的 `.pgm/.yaml` 地图包、参数—现象对照表和选型报告，具备场地保护、质量责任和团队协作素养。
-
 8. 能依据已建地图、AMCL 参数与代价地图配置，完成地图加载、初始定位、粒子云收敛判断及局部 `plugins` 膨胀层修正，做到 3 s 内收敛、定位误差 ≤ 0.1 m、膨胀梯度可见、局部地图随车滚动，并能处置初始位姿错误等定位失效，具备现场一致性保护、审慎处置和质量意识。
-
 9. 能依据三条货运线路目标、NavFn 与 TEB 参数表，完成全局路径生成、通行性验证、限速与窄通道避障调试，做到可达目标 2 s 内出路径、3 个目标点误差 ≤ 0.15 m / 0.15 rad、绕障距离 ≥ 0.25 m、`/cmd_vel` 角速度 ≤ 0.3 rad/s 且 20 Hz 平滑输出，具备线路安全、风险预判、参数记录与规范意识。
-
 10. 能依据行为树 XML、`record_path` 接口与《交付验收单》，完成行为树结构核验与修改、示教路径发布与循迹、随机故障处置及运维资料整理，做到循迹横向误差 ≤ 0.2 m、10 min 内完成故障定位与处置、一次修复率 ≥ 70%，并通过验收与 5 min 答辩，具备应急意识、客户意识、诚信记录、劳动精神和团队协作素养。
 
 ---
@@ -75,30 +66,30 @@
 
 ### 3.1 硬件条件（每 2 名学生 1 套）
 
-| 设备 | 型号 / 规格 | 教学用途 |
-|---|---|---|
-| 导航底盘 | 煜禾森 DT-mini（或 DT-mid / FR-mid 等） | 运动执行、里程计、CAN 通信 |
-| 单线激光雷达 | nvilidar（串口，512000 bps） | `/scan`，建图/定位/避障唯一激光源 |
-| 串口 IMU | CH100/CH110（115200 bps） | `/imu_data`，底盘航向校准 |
-| 工控机 | Ubuntu 22.04 + ROS 2 Humble | 运行全部节点 |
-| CAN 适配器 | SocketCAN（`can0`） | 指令下发与状态反馈 |
-| 深度相机（选配） | Orbbec Astra / Gemini2 | `/scan1`、点云实验 |
-| 急停开关 | 硬件急停 | 所有上车实验强制使用 |
-| 测试场地 | ≥ 4 m × 4 m，含 2~3 处特征墙角、1 条窄通道 | 货运/仓储/巡检场景模拟 |
-| 锥桶、挡板、警戒线 | 若干 | 动态障碍、作业区隔离 |
-| 卷尺、角度尺、万用表 | — | 里程计、定位精度与供电测量 |
+| 设备                 | 型号 / 规格                                  | 教学用途                            |
+| -------------------- | -------------------------------------------- | ----------------------------------- |
+| 导航底盘             | 煜禾森 DT-mini（或 DT-mid / FR-mid 等）      | 运动执行、里程计、CAN 通信          |
+| 单线激光雷达         | nvilidar（串口，512000 bps）                 | `/scan`，建图/定位/避障唯一激光源 |
+| 串口 IMU             | CH100/CH110（115200 bps）                    | `/imu_data`，底盘航向校准         |
+| 工控机               | Ubuntu 22.04 + ROS 2 Humble                  | 运行全部节点                        |
+| CAN 适配器           | SocketCAN（`can0`）                        | 指令下发与状态反馈                  |
+| 深度相机（选配）     | Orbbec Astra / Gemini2                       | `/scan1`、点云实验                |
+| 急停开关             | 硬件急停                                     | 所有上车实验强制使用                |
+| 测试场地             | ≥ 4 m × 4 m，含 2~3 处特征墙角、1 条窄通道 | 货运/仓储/巡检场景模拟              |
+| 锥桶、挡板、警戒线   | 若干                                         | 动态障碍、作业区隔离                |
+| 卷尺、角度尺、万用表 | —                                           | 里程计、定位精度与供电测量          |
 
 ### 3.2 软件条件
 
-| 软件 | 版本 | 用途 |
-|---|---|---|
-| Ubuntu | 22.04 LTS | 与 ROS 2 Humble 对应 |
-| ROS 2 | Humble | 通信、TF2、launch、RViz2 |
-| Nav2 | 1.1.5（工作空间源码） | 定位、代价地图、规划、控制、行为树 |
-| Cartographer / cartographer_ros | 2.0 | 主建图方案 |
-| slam_gmapping | 工作空间源码 | 备选建图对比 |
-| teb_local_planner | 0.9.1 | 局部控制器 |
-| 调试工具 | `rqt_graph`、`rqt_plot`、`ros2 bag`、`tf2_tools` | 观察、记录、复盘 |
+| 软件                            | 版本                                                     | 用途                               |
+| ------------------------------- | -------------------------------------------------------- | ---------------------------------- |
+| Ubuntu                          | 22.04 LTS                                                | 与 ROS 2 Humble 对应               |
+| ROS 2                           | Humble                                                   | 通信、TF2、launch、RViz2           |
+| Nav2                            | 1.1.5（工作空间源码）                                    | 定位、代价地图、规划、控制、行为树 |
+| Cartographer / cartographer_ros | 2.0                                                      | 主建图方案                         |
+| slam_gmapping                   | 工作空间源码                                             | 备选建图对比                       |
+| teb_local_planner               | 0.9.1                                                    | 局部控制器                         |
+| 调试工具                        | `rqt_graph`、`rqt_plot`、`ros2 bag`、`tf2_tools` | 观察、记录、复盘                   |
 
 ### 3.3 场地与安全条件
 
@@ -118,49 +109,49 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 ### 4.1 模块总览
 
-| 模块 | 情景化模块名称 | 任务场景 | 学时 | 理论 | 实操 | 对应源码 |
-|---|---|---|---|---|---|---|
-| M0 | 园区货运无人车交付前的安全交底与整车认知 | 货运 | 8 | 4 | 4 | 全车实物、`yhs_chassis_description` |
-| M1 | 仓储搬运无人车工控机部署与工作空间构建 | 仓储 | 12 | 2 | 10 | 全工作空间、`COLCON_BUILD.md` |
-| M2 | 仓储 AGV 感知数据链路点检与通信验证 | 仓储 | 8 | 2 | 6 | `yhs_tutorials/*` |
-| M3 | 园区货运车底盘 CAN 联调与里程计标定 | 货运 | 16 | 4 | 12 | `yhs_can_interfaces`、`yhs_can_control` |
-| M4 | 变电站巡检车激光雷达与 IMU 装调标定 | 巡检 | 12 | 3 | 9 | `nvilidar_ros2`、`serial_imu`、`pointcloud_to_laserscan` |
-| M5 | 多车型交付前的模型与 TF 坐标链核验 | 货运/仓储 | 8 | 3 | 5 | `yhs_chassis_description` |
-| M6 | 无人车整机开机流程与系统联调 | 仓储 | 8 | 2 | 6 | `yhs_nav2/launch/*` |
-| M7 | 仓储库区高精度地图采集与质检 | 仓储 | 20 | 6 | 14 | `cartographer_ros`、`slam_gmapping` |
-| M8 | 巡检车地图加载、初始定位与代价地图配置 | 巡检 | 16 | 5 | 11 | `nav2_amcl`、`nav2_map_server`、`nav2_costmap_2d` |
-| M9 | 园区货运线路全局规划与通行性验证 | 货运 | 12 | 4 | 8 | `nav2_planner`、`nav2_navfn_planner` |
-| M10 | 窄通道会车与动态避障的局部控制调试 | 仓储/货运 | 20 | 6 | 14 | `teb_local_planner`、`nav2_controller`、`nav2_velocity_smoother` |
-| M11 | 变电站巡检路线示教、循迹与异常恢复 | 巡检 | 12 | 4 | 8 | `nav2_bt_navigator`、`nav2_behavior_tree`、`RecordPath.action` |
-| M12 | 无人车交付验收、故障应急处置与运维交接 | 综合 | 8 | 3 | 5 | 全栈 |
-| 合计 | — | — | **160** | **48** | **112** | — |
+| 模块 | 情景化模块名称                           | 任务场景  | 学时          | 理论         | 实操          | 对应源码                                                               |
+| ---- | ---------------------------------------- | --------- | ------------- | ------------ | ------------- | ---------------------------------------------------------------------- |
+| M0   | 园区货运无人车交付前的安全交底与整车认知 | 货运      | 8             | 4            | 4             | 全车实物、`yhs_chassis_description`                                  |
+| M1   | 仓储搬运无人车工控机部署与工作空间构建   | 仓储      | 12            | 2            | 10            | 全工作空间、`COLCON_BUILD.md`                                        |
+| M2   | 仓储 AGV 感知数据链路点检与通信验证      | 仓储      | 8             | 2            | 6             | `yhs_tutorials/*`                                                    |
+| M3   | 园区货运车底盘 CAN 联调与里程计标定      | 货运      | 16            | 4            | 12            | `yhs_can_interfaces`、`yhs_can_control`                            |
+| M4   | 变电站巡检车激光雷达与 IMU 装调标定      | 巡检      | 12            | 3            | 9             | `nvilidar_ros2`、`serial_imu`、`pointcloud_to_laserscan`         |
+| M5   | 多车型交付前的模型与 TF 坐标链核验       | 货运/仓储 | 8             | 3            | 5             | `yhs_chassis_description`                                            |
+| M6   | 无人车整机开机流程与系统联调             | 仓储      | 8             | 2            | 6             | `yhs_nav2/launch/*`                                                  |
+| M7   | 仓储库区高精度地图采集与质检             | 仓储      | 20            | 6            | 14            | `cartographer_ros`、`slam_gmapping`                                |
+| M8   | 巡检车地图加载、初始定位与代价地图配置   | 巡检      | 16            | 5            | 11            | `nav2_amcl`、`nav2_map_server`、`nav2_costmap_2d`                |
+| M9   | 园区货运线路全局规划与通行性验证         | 货运      | 12            | 4            | 8             | `nav2_planner`、`nav2_navfn_planner`                               |
+| M10  | 窄通道会车与动态避障的局部控制调试       | 仓储/货运 | 20            | 6            | 14            | `teb_local_planner`、`nav2_controller`、`nav2_velocity_smoother` |
+| M11  | 变电站巡检路线示教、循迹与异常恢复       | 巡检      | 12            | 4            | 8             | `nav2_bt_navigator`、`nav2_behavior_tree`、`RecordPath.action`   |
+| M12  | 无人车交付验收、故障应急处置与运维交接   | 综合      | 8             | 3            | 5             | 全栈                                                                   |
+| 合计 | —                                       | —        | **160** | **48** | **112** | —                                                                     |
 
 > 学时分配依据：基础认知类模块 8~12 学时；涉及硬件联调与参数整定的 M3、M4、M8、M10 为 12~20 学时；建图 M7 因场地采集与参数对比耗时最长，安排 20 学时；综合验收 M12 独立设 8 学时，便于组织完整交付流程考核。
 
 ### 4.2 20 周教学进度（每周 8 学时）
 
-| 周次 | 模块与学时 | 周任务成果 |
-|---|---|---|
-| 1 | M0（8） | 安全考核通过、整车接口标注完成 |
-| 2 | M1（8） | Ubuntu 与 ROS 2 环境可用 |
-| 3 | M1（4）+ M2（4） | 工作空间编译通过；能启动雷达并观察话题 |
-| 4 | M2（4）+ M3（4） | 通信链路验收；CAN 配置完成 |
-| 5 | M3（8） | `/cmd_vel→/odom` 闭环打通 |
-| 6 | M3（4）+ M4（4） | 里程计标定完成；雷达出数 |
-| 7 | M4（8） | 雷达/IMU 参数与 TF 验收通过 |
-| 8 | M5（8） | 车型模型与 TF 链核验通过 |
-| 9 | M6（8） | 全栈一键启动与生命周期验收 |
-| 10 | M7（8） | 完成首轮场地地图采集 |
-| 11 | M7（8） | 完成参数对比与地图优化 |
-| 12 | M7（4）+ M8（4） | 地图归档；地图加载成功 |
-| 13 | M8（8） | 初始定位与代价地图调通 |
-| 14 | M8（4）+ M9（4） | 定位精度验收；全局路径可视 |
-| 15 | M9（8） | 完成 3 条货运线路通行性验证 |
-| 16 | M10（8） | TEB 基础跟踪与限速验收 |
-| 17 | M10（8） | 窄通道与动态避障调试 |
-| 18 | M10（4）+ M11（4） | 速度平滑验收；行为树结构核验 |
-| 19 | M11（8） | 巡检路线示教与循迹验收 |
-| 20 | M12（8） | 交付验收综合考核 |
+| 周次 | 模块与学时         | 周任务成果                             |
+| ---- | ------------------ | -------------------------------------- |
+| 1    | M0（8）            | 安全考核通过、整车接口标注完成         |
+| 2    | M1（8）            | Ubuntu 与 ROS 2 环境可用               |
+| 3    | M1（4）+ M2（4）   | 工作空间编译通过；能启动雷达并观察话题 |
+| 4    | M2（4）+ M3（4）   | 通信链路验收；CAN 配置完成             |
+| 5    | M3（8）            | `/cmd_vel→/odom` 闭环打通           |
+| 6    | M3（4）+ M4（4）   | 里程计标定完成；雷达出数               |
+| 7    | M4（8）            | 雷达/IMU 参数与 TF 验收通过            |
+| 8    | M5（8）            | 车型模型与 TF 链核验通过               |
+| 9    | M6（8）            | 全栈一键启动与生命周期验收             |
+| 10   | M7（8）            | 完成首轮场地地图采集                   |
+| 11   | M7（8）            | 完成参数对比与地图优化                 |
+| 12   | M7（4）+ M8（4）   | 地图归档；地图加载成功                 |
+| 13   | M8（8）            | 初始定位与代价地图调通                 |
+| 14   | M8（4）+ M9（4）   | 定位精度验收；全局路径可视             |
+| 15   | M9（8）            | 完成 3 条货运线路通行性验证            |
+| 16   | M10（8）           | TEB 基础跟踪与限速验收                 |
+| 17   | M10（8）           | 窄通道与动态避障调试                   |
+| 18   | M10（4）+ M11（4） | 速度平滑验收；行为树结构核验           |
+| 19   | M11（8）           | 巡检路线示教与循迹验收                 |
+| 20   | M12（8）           | 交付验收综合考核                       |
 
 ---
 
@@ -201,12 +192,12 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **实操任务**
 
-| 任务 | 要求 | 产出 |
-|---|---|---|
-| 整车点检 | 逐项核对，记录异常 | 点检表 |
-| 接口标注 | 照片标注 6 类接口 | 标注图 |
+| 任务       | 要求                   | 产出     |
+| ---------- | ---------------------- | -------- |
+| 整车点检   | 逐项核对，记录异常     | 点检表   |
+| 接口标注   | 照片标注 6 类接口      | 标注图   |
 | 作业区布置 | 警戒线、限速区、急停点 | 现场照片 |
-| 急停演练 | 3 次随机口令 | 演练记录 |
+| 急停演练   | 3 次随机口令           | 演练记录 |
 
 **验收标准**
 
@@ -217,11 +208,11 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 上电后蜂鸣 | 急停未复位或电量低 | 复位急停、充电 |
-| 工控机不启动 | 电池电压不足 | 万用表测量后充电/换电池 |
-| 急停按下仍能动 | 急停回路失效 | 立即断电，报修，禁止继续使用 |
+| 现象           | 原因               | 处理                         |
+| -------------- | ------------------ | ---------------------------- |
+| 上电后蜂鸣     | 急停未复位或电量低 | 复位急停、充电               |
+| 工控机不启动   | 电池电压不足       | 万用表测量后充电/换电池      |
+| 急停按下仍能动 | 急停回路失效       | 立即断电，报修，禁止继续使用 |
 
 ---
 
@@ -287,22 +278,22 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 编译 | `colcon build` 无 failed 包 |
-| 包检索 | 6 个关键包全部可检索 |
-| 环境 | 新终端无需手动 source 即可运行 |
-| 自检 | 自检表全项通过，错误处理记录 ≥ 2 条 |
+| 项目   | 指标                                 |
+| ------ | ------------------------------------ |
+| 编译   | `colcon build` 无 failed 包        |
+| 包检索 | 6 个关键包全部可检索                 |
+| 环境   | 新终端无需手动 source 即可运行       |
+| 自检   | 自检表全项通过，错误处理记录 ≥ 2 条 |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| `ros2` 命令不存在 | 未 source / 未安装 | source 后重试，检查 `/opt/ros/humble` |
-| 缺少 `nav2_*` | 依赖未安装 | `sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup` |
-| `libg2o` 缺失 | TEB 依赖缺失 | 按 rosdep 提示安装 |
-| `transforms3d` 缺失 | Python 依赖缺失 | `sudo apt install python3-transforms3d` |
-| 编译内存不足 | 并行度过高 | `colcon build --parallel-workers 2` |
+| 现象                  | 原因               | 处理                                                                |
+| --------------------- | ------------------ | ------------------------------------------------------------------- |
+| `ros2` 命令不存在   | 未 source / 未安装 | source 后重试，检查 `/opt/ros/humble`                             |
+| 缺少 `nav2_*`       | 依赖未安装         | `sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup` |
+| `libg2o` 缺失       | TEB 依赖缺失       | 按 rosdep 提示安装                                                  |
+| `transforms3d` 缺失 | Python 依赖缺失    | `sudo apt install python3-transforms3d`                           |
+| 编译内存不足          | 并行度过高         | `colcon build --parallel-workers 2`                               |
 
 ---
 
@@ -346,20 +337,33 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
    ros2 launch nvilidar_ros2 nvilidar.launch.py
    ros2 node list
    ros2 topic list
-   ros2 topic echo /scan --once --qos-reliability best_effort
-   ros2 topic hz /scan --qos-reliability best_effort
+   ros2 topic info /scan --verbose        # ⚠️ 先看发布方 QoS：应为 BEST_EFFORT
+   ros2 topic echo /scan --once           # echo 默认 sensor_data profile（= BEST_EFFORT），匹配雷达 ✓
+   ros2 topic hz /scan                    # hz 源码硬编码 qos_profile_sensor_data，不能加 --qos-* 参数！
    ros2 topic info /scan --verbose
    rqt_graph
    ```
+
+   > ⚠️ **重要提醒（ROS 2 Humble 版本差异）：**
+   >
+   > - `ros2 topic hz` 在 Humble 中**不支持** `--qos-reliability` 参数。尝试加这个参数会报：
+   >   ```
+   >   usage: ros2 topic hz [-h] [--window WINDOW] [--filter EXPR] [--wall-time] topic_name
+   >   ros2 topic hz: error: unrecognized arguments: --qos-reliability best_effort
+   >   ```
+   > - 它内部已经用 `qos_profile_sensor_data`（即 BEST_EFFORT）订阅，和 `nvilidar_ros2_node` 发布 `/scan` 用的 `rclcpp::SensorDataQoS()` **完美匹配**。
+   > - `ros2 topic echo` 则**支持**完整的 QoS 参数（`--qos-profile / --qos-reliability / --qos-durability / --qos-depth / --qos-history`），默认也是 `sensor_data` profile，对 `/scan` 话题不需要额外指定。
 2. 激光订阅节点：
    ```bash
    ros2 run lidar_pkg lidar_pkg_node
    ```
+
    修改 [lidar_data_node.cpp](../../src/yhs_tutorials/lidar_pkg/src/lidar_data_node.cpp)：统计有效点数与最近距离。
 3. 速度发布（架空）：
    ```bash
    ros2 run vel_pub vel_pub_node
    ```
+
    修改 [vel_pub_node.cpp](../../src/yhs_tutorials/vel_pub/src/vel_pub_node.cpp)：线速度改为 0.05，角速度改为 0。
 4. 导航目标示例（整车栈启动后）：
    ```bash
@@ -370,6 +374,7 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
    ros2 bag record /odom /cmd_vel -o ~/bags/m2
    ros2 bag info ~/bags/m2
    ```
+
    录制 `/scan` 需加 QoS 覆盖。
 
 **源代码 / 配置修改要点**
@@ -380,22 +385,23 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 链路图 | 节点、话题、QoS 标注完整 |
-| `/scan` | ≥ 5 Hz，有效点 ≥ 300 |
-| 代码修改 | 输出点数与最近距离，速度可调 |
-| 数据留档 | bag 可回放，info 信息完整 |
+| 项目      | 指标                         |
+| --------- | ---------------------------- |
+| 链路图    | 节点、话题、QoS 标注完整     |
+| `/scan` | ≥ 5 Hz，有效点 ≥ 300       |
+| 代码修改  | 输出点数与最近距离，速度可调 |
+| 数据留档  | bag 可回放，info 信息完整    |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| `ros2 run` 找不到包 | 未 source install | source 后重试 |
-| `topic echo` 无输出 | QoS 不匹配 | 加 `--qos-reliability best_effort` |
-| `rqt_graph` 空白 | 未安装/未刷新 | 安装 `rqt_graph` 后刷新 |
-| 修改代码无效 | 未重新编译 | 指定包重新 build |
-| bag 无 `/scan` | 录制 QoS 不匹配 | 使用 QoS 覆盖文件 |
+| 现象                  | 原因              | 处理                                 |
+| --------------------- | ----------------- | ------------------------------------ |
+| `ros2 run` 找不到包 | 未 source install | source 后重试                        |
+| `topic echo` 无输出 | QoS 不匹配（订阅端默认 RELIABLE 而发布端是 BEST_EFFORT） | Humble 版 `echo` 默认 `sensor_data` profile（= BEST_EFFORT）应已自动匹配；若仍无输出可显式指定 `--qos-profile sensor_data` 或 `--qos-reliability best_effort` |
+| `ros2 topic hz /scan --qos-reliability best_effort` 报错 | **参数不存在** | **Humble 版 `hz` 不支持任何 `--qos-*` 参数！** 直接用 `ros2 topic hz /scan`，它内部已硬编码 BEST_EFFORT 订阅 |
+| `rqt_graph` 空白    | 未安装/未刷新     | 安装 `rqt_graph` 后刷新            |
+| 修改代码无效          | 未重新编译        | 指定包重新 build                     |
+| bag 无 `/scan`      | 录制 QoS 不匹配   | 使用 QoS 覆盖文件                    |
 
 ---
 
@@ -465,24 +471,24 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| CAN | `can0` UP，`candump` 可见反馈帧 |
-| 指令响应 | 方向正确，无异响、无过流 |
-| 直线精度 | 1 m 误差 ≤ 5% |
-| 转向精度 | 90° 误差 ≤ 5° |
-| 限速 | 0.5 m/s 指令下实际 ≤ 0.2 m/s |
-| 反馈 | `/chassis_info_fb` 各字段可解释 |
+| 项目     | 指标                                |
+| -------- | ----------------------------------- |
+| CAN      | `can0` UP，`candump` 可见反馈帧 |
+| 指令响应 | 方向正确，无异响、无过流            |
+| 直线精度 | 1 m 误差 ≤ 5%                      |
+| 转向精度 | 90° 误差 ≤ 5°                    |
+| 限速     | 0.5 m/s 指令下实际 ≤ 0.2 m/s       |
+| 反馈     | `/chassis_info_fb` 各字段可解释   |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| `can0` 不存在 | 适配器未识别 | `lsusb`、`dmesg`，重新插拔 |
-| `can0` 起不来 | 波特率/终端电阻 | 按手册设 500k，检查 120 Ω |
-| 有 `/odom` 车不动 | 急停、档位、发送失败 | 查急停与 `candump` 发送帧 |
-| 里程计漂移 | 轮径/打滑 | 检查轮胎与地面，重新标定 |
-| 车反向 | 相序/符号 | 对照手册查线，禁止随意改代码取反 |
+| 现象                | 原因                 | 处理                             |
+| ------------------- | -------------------- | -------------------------------- |
+| `can0` 不存在     | 适配器未识别         | `lsusb`、`dmesg`，重新插拔   |
+| `can0` 起不来     | 波特率/终端电阻      | 按手册设 500k，检查 120 Ω       |
+| 有 `/odom` 车不动 | 急停、档位、发送失败 | 查急停与 `candump` 发送帧      |
+| 里程计漂移          | 轮径/打滑            | 检查轮胎与地面，重新标定         |
+| 车反向              | 相序/符号            | 对照手册查线，禁止随意改代码取反 |
 
 ---
 
@@ -527,8 +533,9 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
    ```bash
    ls -l /dev/lidar
    ros2 launch nvilidar_ros2 nvilidar.launch.py
-   ros2 topic hz /scan --qos-reliability best_effort
-   ros2 topic echo /scan --once --qos-reliability best_effort
+   ros2 topic info /scan --verbose     # 确认发布 QoS = BEST_EFFORT
+   ros2 topic hz /scan                 # hz 内部已用 qos_profile_sensor_data，不能加 --qos-*
+   ros2 topic echo /scan --once        # echo 默认 sensor_data profile，不需要额外指定
    ```
 2. 参数实验：角度 ±90°、量程 10 m，观察 RViz 扇形变化。
 3. IMU 验证：
@@ -554,24 +561,24 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| `/scan` | ≥ 5 Hz，有效点 ≥ 300，墙面平直 |
-| `/imu_data` | 50~100 Hz，静止模长 9.8±0.3 |
-| 静态 TF | 与实测安装位置误差 ≤ 10 mm |
-| 方向 | 角速度符号符合右手定则 |
-| 记录 | 装调记录含安装尺寸、参数、基线数据 |
+| 项目          | 指标                               |
+| ------------- | ---------------------------------- |
+| `/scan`     | ≥ 5 Hz，有效点 ≥ 300，墙面平直   |
+| `/imu_data` | 50~100 Hz，静止模长 9.8±0.3       |
+| 静态 TF       | 与实测安装位置误差 ≤ 10 mm        |
+| 方向          | 角速度符号符合右手定则             |
+| 记录          | 装调记录含安装尺寸、参数、基线数据 |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 打不开 `/dev/lidar` | udev 未生效/设备名不同 | `ls -l /dev/ttyUSB*`，补规则 |
-| `/scan` 无数据 | 波特率/供电 | 设 512000，检查 12 V |
-| 点云缺口 | 遮挡/强光/金属反射 | 清洁、避开直射、调整安装 |
-| IMU 无数据 | 设备名/线序/权限 | 查 `/dev/imu`、`dialout`、TX/RX |
-| IMU 方向反 | 安装或 `AT+URFR` | 按手册调整，禁止代码取反 |
-| TF 冲突 | URDF 与 launch 重复 | 只保留一处发布 |
+| 现象                  | 原因                   | 处理                                |
+| --------------------- | ---------------------- | ----------------------------------- |
+| 打不开 `/dev/lidar` | udev 未生效/设备名不同 | `ls -l /dev/ttyUSB*`，补规则      |
+| `/scan` 无数据      | 波特率/供电            | 设 512000，检查 12 V                |
+| 点云缺口              | 遮挡/强光/金属反射     | 清洁、避开直射、调整安装            |
+| IMU 无数据            | 设备名/线序/权限       | 查 `/dev/imu`、`dialout`、TX/RX |
+| IMU 方向反            | 安装或 `AT+URFR`     | 按手册调整，禁止代码取反            |
+| TF 冲突               | URDF 与 launch 重复    | 只保留一处发布                      |
 
 ---
 
@@ -632,21 +639,21 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 模型 | 车型正确、无缺网格 |
-| TF 树 | `base_link` 下有 `laser_link`、`imu_link` |
-| 尺寸 | 与实测偏差 ≤ 10 mm |
-| 配置单 | 车型、URDF、TF 参数完整 |
+| 项目   | 指标                                            |
+| ------ | ----------------------------------------------- |
+| 模型   | 车型正确、无缺网格                              |
+| TF 树  | `base_link` 下有 `laser_link`、`imu_link` |
+| 尺寸   | 与实测偏差 ≤ 10 mm                             |
+| 配置单 | 车型、URDF、TF 参数完整                         |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 模型不显示 | Fixed Frame 错误 | 改 `base_link` |
-| 网格丢失 | URDF 路径错误 | 换车型 URDF，查 `meshes/` |
-| 两个父节点 | 重复发布 TF | 关闭重复静态 TF |
-| `odom` 不存在 | 底盘未启动/`use_tf=false` | 启动底盘或改建图模式 |
+| 现象            | 原因                        | 处理                        |
+| --------------- | --------------------------- | --------------------------- |
+| 模型不显示      | Fixed Frame 错误            | 改 `base_link`            |
+| 网格丢失        | URDF 路径错误               | 换车型 URDF，查 `meshes/` |
+| 两个父节点      | 重复发布 TF                 | 关闭重复静态 TF             |
+| `odom` 不存在 | 底盘未启动/`use_tf=false` | 启动底盘或改建图模式        |
 
 ---
 
@@ -714,22 +721,22 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 启动时间 | ≤ 3 min |
-| 节点 | Nav2 服务器 ≥ 9 个 |
-| 生命周期 | 抽查 3 个节点均为 `active` |
-| 参数 | 地图路径、扫描话题、控制器插件正确 |
-| 文档 | 开机检查卡 1 份 |
+| 项目     | 指标                               |
+| -------- | ---------------------------------- |
+| 启动时间 | ≤ 3 min                           |
+| 节点     | Nav2 服务器 ≥ 9 个                |
+| 生命周期 | 抽查 3 个节点均为 `active`       |
+| 参数     | 地图路径、扫描话题、控制器插件正确 |
+| 文档     | 开机检查卡 1 份                    |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 启动中断 | 地图/参数路径错误 | 用绝对路径 |
-| 节点 `unconfigured` | lifecycle 未启动 | 检查 `autostart` |
-| 节点名冲突 | 旧进程残留 | `pkill -f nav2`、`pkill -f yhs` |
-| 启动超过 3 min | 磁盘/CPU 慢、地图过大 | 清理日志，检查资源 |
+| 现象                  | 原因                  | 处理                                |
+| --------------------- | --------------------- | ----------------------------------- |
+| 启动中断              | 地图/参数路径错误     | 用绝对路径                          |
+| 节点 `unconfigured` | lifecycle 未启动      | 检查 `autostart`                  |
+| 节点名冲突            | 旧进程残留            | `pkill -f nav2`、`pkill -f yhs` |
+| 启动超过 3 min        | 磁盘/CPU 慢、地图过大 | 清理日志，检查资源                  |
 
 ---
 
@@ -794,23 +801,23 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 完整性 | 库区边界闭合，无明显缺墙 |
-| 精度 | 闭合误差 ≤ 0.1 m |
+| 项目     | 指标                             |
+| -------- | -------------------------------- |
+| 完整性   | 库区边界闭合，无明显缺墙         |
+| 精度     | 闭合误差 ≤ 0.1 m                |
 | 地图文件 | `.pgm/.yaml` 成对，分辨率 0.05 |
-| 参数实验 | ≥ 4 组，有对照表 |
-| 对比报告 | 含数据与选型结论 |
+| 参数实验 | ≥ 4 组，有对照表                |
+| 对比报告 | 含数据与选型结论                 |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 重影 | 车速快、转向急 | 降速，分段转向 |
-| 长通道漂移 | 特征少、回环少 | 增加回环，开启 IMU |
-| 地图跳变 | 回环误匹配/IMU 方向错 | 查 IMU，降低优化频率 |
-| `/map` 不更新 | 占用栅格节点未起 | 检查 launch |
-| 保存超时 | `/map` 未发布 | 先 `ros2 topic echo /map --once` |
+| 现象            | 原因                  | 处理                               |
+| --------------- | --------------------- | ---------------------------------- |
+| 重影            | 车速快、转向急        | 降速，分段转向                     |
+| 长通道漂移      | 特征少、回环少        | 增加回环，开启 IMU                 |
+| 地图跳变        | 回环误匹配/IMU 方向错 | 查 IMU，降低优化频率               |
+| `/map` 不更新 | 占用栅格节点未起      | 检查 launch                        |
+| 保存超时        | `/map` 未发布       | 先 `ros2 topic echo /map --once` |
 
 ---
 
@@ -875,23 +882,23 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 收敛 | ≤ 3 s 粒子云收敛 |
-| 精度 | 静止误差 ≤ 0.1 m |
+| 项目     | 指标                           |
+| -------- | ------------------------------ |
+| 收敛     | ≤ 3 s 粒子云收敛              |
+| 精度     | 静止误差 ≤ 0.1 m              |
 | 代价地图 | 全局与静态图一致，局部随车滚动 |
-| 膨胀 | 修改半径后梯度明显变化 |
-| 处置 | 能恢复错误初始位姿 |
+| 膨胀     | 修改半径后梯度明显变化         |
+| 处置     | 能恢复错误初始位姿             |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 不收敛 | 位姿错/地图不匹配 | 重设位姿，核对地图 |
-| 定位跳变 | 动态障碍/雷达偏移 | 清场，检查安装 |
-| 局部无膨胀 | `plugins` 未列膨胀层 | 按 8.5 修正 |
-| `map` 不存在 | map_server 未激活 | 查 lifecycle 与路径 |
-| yaml 打不开 | `.pgm/.yaml` 不匹配 | 成对修正 |
+| 现象           | 原因                   | 处理                |
+| -------------- | ---------------------- | ------------------- |
+| 不收敛         | 位姿错/地图不匹配      | 重设位姿，核对地图  |
+| 定位跳变       | 动态障碍/雷达偏移      | 清场，检查安装      |
+| 局部无膨胀     | `plugins` 未列膨胀层 | 按 8.5 修正         |
+| `map` 不存在 | map_server 未激活      | 查 lifecycle 与路径 |
+| yaml 打不开    | `.pgm/.yaml` 不匹配  | 成对修正            |
 
 ---
 
@@ -955,22 +962,22 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
+| 项目     | 指标                  |
+| -------- | --------------------- |
 | 路径生成 | 可达目标 2 s 内出路径 |
-| 安全性 | 不穿越已知障碍 |
-| 三条线路 | 全部完成验证并记录 |
-| 参数解释 | 能说明三组参数影响 |
-| 失败判断 | 能定位失败环节 |
+| 安全性   | 不穿越已知障碍        |
+| 三条线路 | 全部完成验证并记录    |
+| 参数解释 | 能说明三组参数影响    |
+| 失败判断 | 能定位失败环节        |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 一直 planning | 全局代价地图未就绪 | 等待/查 costmap |
-| 路径穿墙 | 地图与现场不符 | 重建地图，查 `/scan` |
-| 目标被拒 | 目标在障碍/边界外 | 重设目标 |
-| 无 `/plan` | 未发目标/工具错误 | 检查 action 客户端 |
+| 现象          | 原因               | 处理                   |
+| ------------- | ------------------ | ---------------------- |
+| 一直 planning | 全局代价地图未就绪 | 等待/查 costmap        |
+| 路径穿墙      | 地图与现场不符     | 重建地图，查 `/scan` |
+| 目标被拒      | 目标在障碍/边界外  | 重设目标               |
+| 无 `/plan`  | 未发目标/工具错误  | 检查 action 客户端     |
 
 ---
 
@@ -1031,24 +1038,24 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| 平稳性 | 直道无蛇形，无高频抖动 |
-| 限速 | 线速度 ≤ 设定值，角速度 ≤ 0.3 rad/s |
-| 避障 | 与障碍距离 ≥ 0.25 m，无碰撞 |
-| 平滑 | `/cmd_vel` 约 20 Hz，无突变 |
-| 记录 | ≥ 4 组对照，推荐参数明确 |
+| 项目   | 指标                                  |
+| ------ | ------------------------------------- |
+| 平稳性 | 直道无蛇形，无高频抖动                |
+| 限速   | 线速度 ≤ 设定值，角速度 ≤ 0.3 rad/s |
+| 避障   | 与障碍距离 ≥ 0.25 m，无碰撞          |
+| 平滑   | `/cmd_vel` 约 20 Hz，无突变         |
+| 记录   | ≥ 4 组对照，推荐参数明确             |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 有指令不动 | smoother/底盘未激活 | 查 lifecycle 与底盘 |
-| 原地打转 | 目标朝向误差大 | 调整目标与容差 |
-| 蛇形 | 角速度/角加速度过大 | 降 `max_vel_theta`、`acc_lim_theta` |
-| 贴障太近 | 障碍距离小/无膨胀 | 增大距离，修局部膨胀 |
-| 频繁恢复 | 进度超时/通道被堵 | 放宽时间，清障 |
-| 速度突变 | smoother 默认加速度大 | 配置 `max_accel/max_decel` |
+| 现象       | 原因                  | 处理                                    |
+| ---------- | --------------------- | --------------------------------------- |
+| 有指令不动 | smoother/底盘未激活   | 查 lifecycle 与底盘                     |
+| 原地打转   | 目标朝向误差大        | 调整目标与容差                          |
+| 蛇形       | 角速度/角加速度过大   | 降 `max_vel_theta`、`acc_lim_theta` |
+| 贴障太近   | 障碍距离小/无膨胀     | 增大距离，修局部膨胀                    |
+| 频繁恢复   | 进度超时/通道被堵     | 放宽时间，清障                          |
+| 速度突变   | smoother 默认加速度大 | 配置 `max_accel/max_decel`            |
 
 ---
 
@@ -1091,6 +1098,7 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
    ```bash
    ros2 topic echo /behavior_tree_log
    ```
+
    对照 [navigate_to_pose_w_replanning_and_recovery.xml](../../src/navigation2/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml)。
 2. 修改 BT：复制 XML，把重规划频率改为 0.5 Hz，用绝对路径参数加载（Humble 键名为 `default_nav_to_pose_bt_xml`）。
 3. 恢复动作验证：
@@ -1113,22 +1121,22 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **验收标准**
 
-| 项目 | 指标 |
-|---|---|
-| BT 结构 | 主干与恢复分支绘制正确 |
-| BT 修改 | 新频率在日志中可见且导航可完成 |
+| 项目     | 指标                                        |
+| -------- | ------------------------------------------- |
+| BT 结构  | 主干与恢复分支绘制正确                      |
+| BT 修改  | 新频率在日志中可见且导航可完成              |
 | 恢复动作 | Spin 误差 ≤ 0.1 rad，BackUp 误差 ≤ 0.05 m |
-| 循迹 | 横向误差 ≤ 0.2 m |
-| 故障处置 | 日志可定位失败节点 |
+| 循迹     | 横向误差 ≤ 0.2 m                           |
+| 故障处置 | 日志可定位失败节点                          |
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| BT 不启动 | 参数名/路径错 | 用 `default_nav_to_pose_bt_xml` 绝对路径 |
-| 一直恢复 | 路径堵/定位丢失 | 清障，查 TF |
-| 记录路径不动 | 未发 goal/Path 空 | 查 `/record_path` 与 Navigator |
-| 插件未加载 | `plugin_lib_names` 缺失 | 加入定制 BT 库 |
+| 现象         | 原因                      | 处理                                       |
+| ------------ | ------------------------- | ------------------------------------------ |
+| BT 不启动    | 参数名/路径错             | 用 `default_nav_to_pose_bt_xml` 绝对路径 |
+| 一直恢复     | 路径堵/定位丢失           | 清障，查 TF                                |
+| 记录路径不动 | 未发 goal/Path 空         | 查 `/record_path` 与 Navigator           |
+| 插件未加载   | `plugin_lib_names` 缺失 | 加入定制 BT 库                             |
 
 ---
 
@@ -1169,37 +1177,37 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **实操任务**
 
-| 阶段 | 任务 | 交付物 |
-|---|---|---|
-| 建图 | 完成场地建图并保存 | 地图包 + 质检记录 |
-| 重定位 | 加载地图、设初始位姿 | 定位截图 |
-| 货运 | 3 点导航，误差 ≤ 0.15 m | 验收单 |
-| 避障 | 绕行锥桶，距离 ≥ 0.25 m | 测试记录 |
-| 巡检 | 记录路径循迹，横向误差 ≤ 0.2 m | 循迹截图 |
-| 排故 | 限时处置随机故障 | 排故记录 |
-| 交接 | 运维资料与答辩 | 交接资料 |
+| 阶段   | 任务                            | 交付物            |
+| ------ | ------------------------------- | ----------------- |
+| 建图   | 完成场地建图并保存              | 地图包 + 质检记录 |
+| 重定位 | 加载地图、设初始位姿            | 定位截图          |
+| 货运   | 3 点导航，误差 ≤ 0.15 m        | 验收单            |
+| 避障   | 绕行锥桶，距离 ≥ 0.25 m        | 测试记录          |
+| 巡检   | 记录路径循迹，横向误差 ≤ 0.2 m | 循迹截图          |
+| 排故   | 限时处置随机故障                | 排故记录          |
+| 交接   | 运维资料与答辩                  | 交接资料          |
 
 **验收与评分**
 
-| 维度 | 分值 | 评分点 |
-|---|---|---|
-| 建图质量 | 15 | 闭合误差、墙体完整性 |
-| 定位 | 15 | 收敛速度、全程稳定 |
-| 导航 | 20 | 3 点到达与精度 |
-| 避障 | 15 | 距离与平稳性 |
-| 记录路径 | 10 | 循迹精度 |
-| 安全规范 | 10 | 急停、限速、清场、双人作业 |
-| 排故与交接 | 15 | 处置速度、记录完整性、答辩 |
+| 维度       | 分值 | 评分点                     |
+| ---------- | ---- | -------------------------- |
+| 建图质量   | 15   | 闭合误差、墙体完整性       |
+| 定位       | 15   | 收敛速度、全程稳定         |
+| 导航       | 20   | 3 点到达与精度             |
+| 避障       | 15   | 距离与平稳性               |
+| 记录路径   | 10   | 循迹精度                   |
+| 安全规范   | 10   | 急停、限速、清场、双人作业 |
+| 排故与交接 | 15   | 处置速度、记录完整性、答辩 |
 
 总分 ≥ 60 合格，≥ 80 良好，≥ 90 优秀；出现碰撞、超速、未拍急停等安全项直接不合格。
 
 **常见问题排查**
 
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 验收中途停车 | 定位丢失/路径堵 | 查 TF 与代价地图，重置目标 |
-| 循迹偏差大 | 示教路径急弯/定位漂移 | 重新示教，检查 AMCL |
-| 排故超时 | 未按五层法 | 先电源/设备，再话题/TF/参数 |
+| 现象         | 原因                  | 处理                        |
+| ------------ | --------------------- | --------------------------- |
+| 验收中途停车 | 定位丢失/路径堵       | 查 TF 与代价地图，重置目标  |
+| 循迹偏差大   | 示教路径急弯/定位漂移 | 重新示教，检查 AMCL         |
+| 排故超时     | 未按五层法            | 先电源/设备，再话题/TF/参数 |
 
 ---
 
@@ -1221,18 +1229,18 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 ### 6.3 考核评价
 
-| 项目 | 比例 | 说明 |
-|---|---|---|
-| 过程性考核 | 30% | 出勤、安全规范、6S、每模块验收记录 |
-| 模块实操 | 40% | M1~M11 共 11 次，取平均 |
-| 综合验收 | 30% | M12 任务书评分 |
+| 项目       | 比例 | 说明                               |
+| ---------- | ---- | ---------------------------------- |
+| 过程性考核 | 30%  | 出勤、安全规范、6S、每模块验收记录 |
+| 模块实操   | 40%  | M1~M11 共 11 次，取平均            |
+| 综合验收   | 30%  | M12 任务书评分                     |
 
 ### 6.4 分层要求
 
-| 层次 | 要求 |
-|---|---|
-| 基础（全体） | 完成 M0~M8，能部署、建图、定位、导航 |
-| 进阶（多数） | 完成 M9~M11 参数对照与自定义行为树 |
+| 层次         | 要求                                       |
+| ------------ | ------------------------------------------ |
+| 基础（全体） | 完成 M0~M8，能部署、建图、定位、导航       |
+| 进阶（多数） | 完成 M9~M11 参数对照与自定义行为树         |
 | 拓展（竞赛） | 记录路径优化、动态避障策略、故障注入库建设 |
 
 ### 6.5 教材与资源
@@ -1261,7 +1269,7 @@ ros2 topic echo /odom --once
 # 传感器
 ros2 launch nvilidar_ros2 nvilidar.launch.py
 ros2 launch serial_imu imu_spec_msg.launch.py
-ros2 topic hz /scan --qos-reliability best_effort
+ros2 topic hz /scan                       # hz Humble 不支持 --qos-*，内部已用 BEST_EFFORT
 ros2 topic hz /imu_data
 
 # 模型与 TF
@@ -1287,62 +1295,62 @@ rqt_graph
 
 ### 附录 B 模块—源码对照表
 
-| 模块 | 主要源码 / 配置 |
-|---|---|
-| M1 | 全工作空间、`COLCON_BUILD.md` |
-| M2 | `yhs_tutorials/lidar_pkg`、`pc_pkg`、`vel_pub`、`nav_pkg` |
-| M3 | `yhs_can_interfaces/*.msg`、`yhs_can_control/src/yhs_can_control_node.cpp`、`params/cfg.yaml` |
-| M4 | `hardware/nvilidar_ros2`、`hardware/serial_imu`、`pointcloud_to_laserscan` |
-| M5 | `yhs_chassis_description/urdf/*.urdf`、`launch/robot.launch.py`、`meshes/*.STL` |
-| M6 | `yhs_nav2/launch/yhs_nav2.launch.py`、`localization_launch.py`、`navigation_launch.py`、`cartographer.launch.py`、`gmapping.launch.py` |
-| M7 | `cartographer_ros/launch/dgt_mini.launch.py`、`configuration_files/dgt_mini.lua`、`slam_gmapping` |
-| M8 | `navigation2/nav2_amcl`、`nav2_map_server`、`nav2_costmap_2d`、`yhs_nav2/param/yhs_nav2.yaml` |
-| M9 | `navigation2/nav2_planner`、`nav2_navfn_planner` |
-| M10 | `teb_local_planner`、`dependence/costmap_converter`、`nav2_controller`、`nav2_velocity_smoother` |
-| M11 | `navigation2/nav2_bt_navigator`、`nav2_behavior_tree`、`yhs_can_interfaces/action/RecordPath.action` |
-| M12 | 全栈 |
+| 模块 | 主要源码 / 配置                                                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| M1   | 全工作空间、`COLCON_BUILD.md`                                                                                                                  |
+| M2   | `yhs_tutorials/lidar_pkg`、`pc_pkg`、`vel_pub`、`nav_pkg`                                                                                |
+| M3   | `yhs_can_interfaces/*.msg`、`yhs_can_control/src/yhs_can_control_node.cpp`、`params/cfg.yaml`                                              |
+| M4   | `hardware/nvilidar_ros2`、`hardware/serial_imu`、`pointcloud_to_laserscan`                                                                 |
+| M5   | `yhs_chassis_description/urdf/*.urdf`、`launch/robot.launch.py`、`meshes/*.STL`                                                            |
+| M6   | `yhs_nav2/launch/yhs_nav2.launch.py`、`localization_launch.py`、`navigation_launch.py`、`cartographer.launch.py`、`gmapping.launch.py` |
+| M7   | `cartographer_ros/launch/dgt_mini.launch.py`、`configuration_files/dgt_mini.lua`、`slam_gmapping`                                          |
+| M8   | `navigation2/nav2_amcl`、`nav2_map_server`、`nav2_costmap_2d`、`yhs_nav2/param/yhs_nav2.yaml`                                            |
+| M9   | `navigation2/nav2_planner`、`nav2_navfn_planner`                                                                                             |
+| M10  | `teb_local_planner`、`dependence/costmap_converter`、`nav2_controller`、`nav2_velocity_smoother`                                         |
+| M11  | `navigation2/nav2_bt_navigator`、`nav2_behavior_tree`、`yhs_can_interfaces/action/RecordPath.action`                                       |
+| M12  | 全栈                                                                                                                                             |
 
 ### 附录 C 关键参数速查
 
-| 参数 | 所在文件 | 教学建议值 | 作用 |
-|---|---|---|---|
-| `max_vel_x` | `yhs_nav2.yaml`（TEB） | 0.2 → 0.5 | 线速度上限 |
-| `max_vel_theta` | 同上 | 0.3 | 角速度上限 |
-| `acc_lim_x` / `acc_lim_theta` | 同上 | 0.3 | 加速度上限 |
-| `min_obstacle_dist` | 同上 | 0.45 | 障碍安全距离 |
-| `inflation_dist` | 同上 | 0.6 | 膨胀距离 |
-| `xy_goal_tolerance` | 同上 | 0.1 | 到点位置容差 |
-| `max_beams` | `yhs_nav2.yaml`（AMCL） | 48 | 更新光束数 |
-| `min_particles` / `max_particles` | 同上 | 500 / 5000 | 粒子数范围 |
-| `inflation_radius` | 全局/局部代价地图 | 0.55 / 0.6 | 膨胀半径 |
-| `submaps.num_range_data` | `dgt_mini.lua` | 60 | 每子图帧数 |
-| `optimize_every_n_nodes` | 同上 | 5 | 位姿图优化频率 |
-| `provide_odom_frame` | 同上 | true（建图） | 是否发布 odom |
-| `use_tf` | `yhs_can_control` | 建图 false / 导航 true | 是否发布 `odom→base_link` |
-| `smoothing_frequency` | `velocity_smoother` | 20 Hz | 平滑频率 |
+| 参数                                  | 所在文件                  | 教学建议值             | 作用                         |
+| ------------------------------------- | ------------------------- | ---------------------- | ---------------------------- |
+| `max_vel_x`                         | `yhs_nav2.yaml`（TEB）  | 0.2 → 0.5             | 线速度上限                   |
+| `max_vel_theta`                     | 同上                      | 0.3                    | 角速度上限                   |
+| `acc_lim_x` / `acc_lim_theta`     | 同上                      | 0.3                    | 加速度上限                   |
+| `min_obstacle_dist`                 | 同上                      | 0.45                   | 障碍安全距离                 |
+| `inflation_dist`                    | 同上                      | 0.6                    | 膨胀距离                     |
+| `xy_goal_tolerance`                 | 同上                      | 0.1                    | 到点位置容差                 |
+| `max_beams`                         | `yhs_nav2.yaml`（AMCL） | 48                     | 更新光束数                   |
+| `min_particles` / `max_particles` | 同上                      | 500 / 5000             | 粒子数范围                   |
+| `inflation_radius`                  | 全局/局部代价地图         | 0.55 / 0.6             | 膨胀半径                     |
+| `submaps.num_range_data`            | `dgt_mini.lua`          | 60                     | 每子图帧数                   |
+| `optimize_every_n_nodes`            | 同上                      | 5                      | 位姿图优化频率               |
+| `provide_odom_frame`                | 同上                      | true（建图）           | 是否发布 odom                |
+| `use_tf`                            | `yhs_can_control`       | 建图 false / 导航 true | 是否发布 `odom→base_link` |
+| `smoothing_frequency`               | `velocity_smoother`     | 20 Hz                  | 平滑频率                     |
 
 ### 附录 D 模块验收记录表（模板）
 
-| 项目 | 内容 |
-|---|---|
-| 模块 / 日期 / 组号 | |
-| 任务情景 | |
-| 参与学生与角色 | |
-| 硬件状态 | 电池电压 ____ V；急停 正常/异常 |
-| 关键操作与命令 | |
-| 观测数据 | `/scan` ____ Hz；`/imu_data` ____ Hz；`/cmd_vel` ____ Hz；定位误差 ____ m |
-| 交付物 | |
-| 问题与处理 | 现象 → 原因 → 处理 → 结果 |
-| 教师签字 | |
+| 项目               | 内容                                                                            |
+| ------------------ | ------------------------------------------------------------------------------- |
+| 模块 / 日期 / 组号 |                                                                                 |
+| 任务情景           |                                                                                 |
+| 参与学生与角色     |                                                                                 |
+| 硬件状态           | 电池电压 ____ V；急停 正常/异常                                                 |
+| 关键操作与命令     |                                                                                 |
+| 观测数据           | `/scan` ____ Hz；`/imu_data` ____ Hz；`/cmd_vel` ____ Hz；定位误差 ____ m |
+| 交付物             |                                                                                 |
+| 问题与处理         | 现象 → 原因 → 处理 → 结果                                                    |
+| 教师签字           |                                                                                 |
 
 ### 附录 E 术语表
 
-| 术语 | 含义 |
-|---|---|
-| SLAM | 同步定位与建图 |
-| AMCL | 自适应蒙特卡洛定位 |
-| TF | 坐标变换树 |
-| TEB | 时间弹性带局部规划器 |
+| 术语         | 含义                                     |
+| ------------ | ---------------------------------------- |
+| SLAM         | 同步定位与建图                           |
+| AMCL         | 自适应蒙特卡洛定位                       |
+| TF           | 坐标变换树                               |
+| TEB          | 时间弹性带局部规划器                     |
 | 生命周期节点 | 具备 configure/activate 等状态管理的节点 |
-| 代价地图 | 用代价值表达障碍与通行成本的栅格地图 |
-| 示教循迹 | 人工记录路径后自动跟随 |
+| 代价地图     | 用代价值表达障碍与通行成本的栅格地图     |
+| 示教循迹     | 人工记录路径后自动跟随                   |
