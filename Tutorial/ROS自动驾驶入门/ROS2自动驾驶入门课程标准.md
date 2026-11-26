@@ -245,7 +245,7 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 **硬件操作步骤**
 
 1. 工控机接显示器、键盘、电源，不启动底盘；
-2. 检查磁盘剩余空间 ≥ 20 GB、内存 ≥ 8 GB；
+2. 检查磁盘剩余空间 ≥ 30 GB（`cartographer`、`navigation2` 等 C++ 重包全量编译的中间产物较大；若按分组编译可降至 20 GB）、内存 ≥ 8 GB；
 3. 记录系统版本与网络配置，归档部署信息。
 
 **实操任务**
@@ -253,36 +253,78 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 1. 系统与 ROS 检查：
    ```bash
    lsb_release -a
+   echo $ROS_DISTRO                     # 预期输出 humble
    source /opt/ros/humble/setup.bash
    ros2 --help
    ```
-2. 依赖与编译：
+2. rosdep 首次初始化（**新工控机必做**，已初始化过则跳过）：
+   ```bash
+   ls /etc/ros/rosdep/sources.list.d/   # 目录为空或不存在 → 需要初始化
+   sudo rosdep init
+   rosdep update
+   ```
+3. 依赖与编译：
    ```bash
    cd ~/ros2_ws
    rosdep install --from-paths src --ignore-src -r -y
-   colcon build --symlink-install
+   colcon build --symlink-install --continue-on-error
    source install/setup.bash
    ```
-3. 固化环境变量，新终端验证：
+
+   > 💡 **编译策略建议**：`cartographer`、`navigation2`、`teb_local_planner` 等 C++ 重包全量编译耗时长，课堂建议先分组验证，再整体编译：
+   > ```bash
+   > # 先编教学示例包，快速验证本机环境
+   > colcon build --symlink-install --packages-select lidar_pkg vel_pub nav_pkg
+   > # 再全量编译，单包失败不中断其余包
+   > colcon build --symlink-install --continue-on-error
+   > ```
+
+4. 检查编译产物是否完整：
    ```bash
-   ros2 pkg list | grep -E "yhs|nvilidar|serial_imu|cartographer|teb"
+   ls install/                       # 每个已编译包都应有同名目录
+   colcon list | wc -l               # 统计 source 中被识别的包总数
+   ros2 pkg prefix yhs_nav2          # 预期 ~/ros2_ws/install/yhs_nav2
    ```
-4. 交付自检：启动 RViz，检查显示与插件是否正常。
-5. 故障复现：人为制造“未 source”“依赖缺失”两类错误，记录报错并修复。
+5. 固化环境变量（写入 `~/.bashrc`，让新终端自动生效）：
+   ```bash
+   echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+   echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
+   ```
+6. 新开终端验证（**不手动 source**，确认已自动生效）：
+   ```bash
+   echo $ROS_DISTRO                  # 预期 humble
+   ros2 pkg prefix yhs_nav2          # 预期 ~/ros2_ws/install/yhs_nav2
+   ```
+7. 6 个核心包检索验证（输出应恰好这 6 行）：
+   ```bash
+   ros2 pkg list | grep -E "^(yhs_can_control|yhs_can_interfaces|yhs_nav2|yhs_chassis_description|nvilidar_ros2|serial_imu)$"
+   ```
+   预期输出：
+   ```
+   nvilidar_ros2
+   serial_imu
+   yhs_can_control
+   yhs_can_interfaces
+   yhs_chassis_description
+   yhs_nav2
+   ```
+8. 交付自检：启动 RViz，检查显示与插件是否正常。
+9. 故障复现：人为制造“未 source”“依赖缺失”两类错误，记录报错并修复。
 
 **源代码 / 配置修改要点**
 
 - 仅修改 `~/.bashrc` 与环境变量，不改业务源码；
 - 若工作空间路径不同，后续所有命令中的路径需同步替换；
-- 编译参数可参考 [COLCON_BUILD.md](../../src/COLCON_BUILD.md)。
+- 编译参数可参考 [COLCON_BUILD.md](../../src/COLCON_BUILD.md)（`--packages-select`、`--packages-ignore`、`--continue-on-error`）；
+- 全量编译耗时长且易受系统依赖影响，推荐“先分组、后全量”两步走。
 
 **验收标准**
 
 | 项目   | 指标                                 |
 | ------ | ------------------------------------ |
-| 编译   | `colcon build` 无 failed 包        |
-| 包检索 | 6 个关键包全部可检索                 |
-| 环境   | 新终端无需手动 source 即可运行       |
+| 编译   | `colcon build` 无 failed 包（或已定位失败包并说明原因） |
+| 包检索 | 6 个核心包全部可检索：`yhs_can_control`、`yhs_can_interfaces`、`yhs_nav2`、`yhs_chassis_description`、`nvilidar_ros2`、`serial_imu` |
+| 环境   | 新终端无需手动 source 即可运行 `ros2 pkg prefix yhs_nav2` |
 | 自检   | 自检表全项通过，错误处理记录 ≥ 2 条 |
 
 **常见问题排查**
@@ -290,8 +332,11 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 | 现象                  | 原因               | 处理                                                                |
 | --------------------- | ------------------ | ------------------------------------------------------------------- |
 | `ros2` 命令不存在   | 未 source / 未安装 | source 后重试，检查 `/opt/ros/humble`                             |
+| `rosdep` 报 `no sources.list.d` / 无可用源 | 新机未初始化 rosdep | 执行 `sudo rosdep init` 后 `rosdep update` |
+| 新终端仍需手动 source | `~/.bashrc` 未写入或未生效 | 检查 `tail -5 ~/.bashrc` 是否含两行 source，重新登录终端 |
 | 缺少 `nav2_*`       | 依赖未安装         | `sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup` |
 | `libg2o` 缺失       | TEB 依赖缺失       | 按 rosdep 提示安装                                                  |
+| `libzmq3-dev`/`libncurses-dev` 缺失 | `dependence/behaviortree_cpp_v3` 依赖缺失 | `sudo apt install libzmq3-dev libncurses-dev`，或 `--packages-ignore behaviortree_cpp_v3` |
 | `transforms3d` 缺失 | Python 依赖缺失    | `sudo apt install python3-transforms3d`                           |
 | 编译内存不足          | 并行度过高         | `colcon build --parallel-workers 2`                               |
 
@@ -308,7 +353,7 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 **学习目标**
 
 1. 学生能依据雷达驱动与点检表，启动驱动与订阅节点并观察节点图、频率与 QoS，做到准确绘制 `nvilidar_ros2_node→/scan→lidar_pkg_node` 链路图并记录频率、点数。
-2. 学生能依据 `vel_pub`、`pc_pkg`、`nav_pkg` 源码，完成速度值、点数统计与目标点修改，做到修改后节点可运行、现象符合预期并提交代码差异说明。
+2. 学生能依据 `vel_pub`、`nav_pkg` 源码，完成速度值与导航目标点修改，做到修改后节点可运行、现象符合预期并提交代码差异说明。
 3. 学生能依据 `ros2 bag` 工具要求，录制并回放 `/odom`、`/cmd_vel`，做到 bag 文件可回放、`info` 信息完整。
 
 **学习内容**
@@ -326,21 +371,25 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
 
 **硬件操作步骤**
 
-1. 雷达上电，确认 `/dev/lidar` 存在；
+1. 雷达上电，确认 `/dev/lidar` 存在（若不存在，按 M4「打不开 `/dev/lidar`」排查：`ls -l /dev/ttyUSB*`、补 udev 规则）；
 2. 整车架空，急停在手（涉及 `cmd_vel` 的环节）；
 3. 记录环境温度、场地光照等可能影响雷达的现场条件。
 
 **实操任务**
 
-1. 链路观察（不引入示例包）：
+> ⚠️ `ros2 launch` 会占用当前终端（前台阻塞）。启动后请**另开一个终端**（右键标签栏 → 新建标签页，或 `Ctrl+Shift+T`）执行后续命令。下文用「终端 A / 终端 B」区分。
+
+1. 终端 A：启动雷达驱动（保持运行，不要关闭）：
    ```bash
    ros2 launch nvilidar_ros2 nvilidar.launch.py
+   ```
+2. 终端 B：链路观察（不引入示例包）：
+   ```bash
    ros2 node list
    ros2 topic list
-   ros2 topic info /scan --verbose        # ⚠️ 先看发布方 QoS：应为 BEST_EFFORT
+   ros2 topic info /scan --verbose        # 查看发布方 QoS：应为 BEST_EFFORT
    ros2 topic echo /scan --once           # echo 默认 sensor_data profile（= BEST_EFFORT），匹配雷达 ✓
    ros2 topic hz /scan                    # hz 源码硬编码 qos_profile_sensor_data，不能加 --qos-* 参数！
-   ros2 topic info /scan --verbose
    rqt_graph
    ```
 
@@ -353,55 +402,72 @@ TurtleBot3 模型与示例地图、Gazebo/Ignition 仿真、`tb3_simulation_laun
    >   ```
    > - 它内部已经用 `qos_profile_sensor_data`（即 BEST_EFFORT）订阅，和 `nvilidar_ros2_node` 发布 `/scan` 用的 `rclcpp::SensorDataQoS()` **完美匹配**。
    > - `ros2 topic echo` 则**支持**完整的 QoS 参数（`--qos-profile / --qos-reliability / --qos-durability / --qos-depth / --qos-history`），默认也是 `sensor_data` profile，对 `/scan` 话题不需要额外指定。
-2. 激光订阅节点：
+3. 终端 B：激光订阅节点（先观察原始现象）：
    ```bash
    ros2 run lidar_pkg lidar_pkg_node
    ```
+   观察：当前源码是**逐点 `std::cout` 打印全部 ranges**，10 Hz 下会刷屏——这正是需要改造的地方。
 
-   修改 [lidar_data_node.cpp](../../src/yhs_tutorials/lidar_pkg/src/lidar_data_node.cpp)：统计有效点数与最近距离。
-3. 速度发布（架空）：
+   改造 [lidar_data_node.cpp](../../src/yhs_tutorials/lidar_pkg/src/lidar_data_node.cpp) 为“统计有效点数与最近距离”：
+   1. 删除回调内逐点打印的 `for` 循环；
+   2. 补头文件 `#include <iostream>`、`#include <algorithm>`、`#include <limits>`；
+   3. 回调内统计 `ranges[i]` 非 0 且在 `[range_min, range_max]` 内的点数，并用 `std::min_element` 求最近距离，打印 `valid=N min=X.XX`。
+4. 终端 B：速度发布（整车架空、急停在手）：
    ```bash
    ros2 run vel_pub vel_pub_node
    ```
-
-   修改 [vel_pub_node.cpp](../../src/yhs_tutorials/vel_pub/src/vel_pub_node.cpp)：线速度改为 0.05，角速度改为 0。
-4. 导航目标示例（整车栈启动后）：
+   修改 [vel_pub_node.cpp](../../src/yhs_tutorials/vel_pub/src/vel_pub_node.cpp)：默认 `linear.x=0.1`、`angular.z=0.1`、`WallRate(100)`，将线速度改为 0.05、角速度改为 0（保持 100 Hz）。
+   > 注：本模块未启动底盘节点，`/cmd_vel` 暂时不会驱动车辆；真正的运动验证在 M3。
+5. 终端 B：导航目标示例（需整车栈启动后）：
    ```bash
    ros2 run nav_pkg nav_pkg_node
    ```
-5. 数据留档：
+   前提：`navigate_to_pose` action server 已就绪、`map→base_link` TF 可查。若打印“连接 navigate_to_pose 服务器失败”，说明 Nav2 未启动或生命周期节点未激活。
+6. 终端 B：数据留档：
    ```bash
-   ros2 bag record /odom /cmd_vel -o ~/bags/m2
+   mkdir -p ~/bags
+   ros2 bag record /scan /cmd_vel -o ~/bags/m2 --qos-profile-overrides-path scan_qos.yaml
    ros2 bag info ~/bags/m2
    ```
 
-   录制 `/scan` 需加 QoS 覆盖。
+   **录制 `/scan` 必须先做 QoS 覆盖**（rosbag2 默认按 RELIABLE 订阅，收不到 BEST_EFFORT 的雷达数据）。在当前目录新建 `scan_qos.yaml`：
+   ```yaml
+   /scan:
+     reliability: best_effort
+     history: keep_last
+     depth: 10
+   ```
+
+   > 若还需录制 `/odom`：`/odom` 由底盘节点 `yhs_can_control` 发布（M3 内容）。M2 阶段未启动该节点时，bag 中不会有 `/odom`。如需录制，请先执行 `ros2 launch yhs_can_control yhs_can_control.launch.py use_tf:=true`。
 
 **源代码 / 配置修改要点**
 
-- `lidar_data_node.cpp`：回调内累加 `ranges.size()`，用 `std::min_element` 求最近距离；
-- `vel_pub_node.cpp`：只改速度数值，保持 100 Hz；
-- 修改后执行 `colcon build --symlink-install --packages-select lidar_pkg vel_pub`。
+- [lidar_data_node.cpp](../../src/yhs_tutorials/lidar_pkg/src/lidar_data_node.cpp)：删除逐点打印，回调内统计有效点（非 0 且在 `[range_min, range_max]` 内），用 `std::min_element` 求最近距离；需补 `<iostream>`、`<algorithm>`、`<limits>` 三个头文件；
+- [vel_pub_node.cpp](../../src/yhs_tutorials/vel_pub/src/vel_pub_node.cpp)：只改速度数值，保持 100 Hz；
+- 修改后执行 `colcon build --symlink-install --packages-select lidar_pkg vel_pub`；
+- `pc_pkg`（可执行名为 `pc_node`，依赖 `pcl_ros`）不属于本模块必做内容，仅作拓展了解。
 
 **验收标准**
 
 | 项目      | 指标                         |
 | --------- | ---------------------------- |
 | 链路图    | 节点、话题、QoS 标注完整     |
-| `/scan` | ≥ 5 Hz，有效点 ≥ 300       |
-| 代码修改  | 输出点数与最近距离，速度可调 |
-| 数据留档  | bag 可回放，info 信息完整    |
+| `/scan` | ≥ 5 Hz（`ros2 topic hz /scan`），有效点 ≥ 300（以改造后节点打印的 `valid=N` 为准） |
+| 代码修改  | 输出有效点数与最近距离，速度可调 |
+| 数据留档  | bag 可回放，`info` 信息完整且包含 `/scan` |
 
 **常见问题排查**
 
 | 现象                  | 原因              | 处理                                 |
 | --------------------- | ----------------- | ------------------------------------ |
 | `ros2 run` 找不到包 | 未 source install | source 后重试                        |
-| `topic echo` 无输出 | QoS 不匹配（订阅端默认 RELIABLE 而发布端是 BEST_EFFORT） | Humble 版 `echo` 默认 `sensor_data` profile（= BEST_EFFORT）应已自动匹配；若仍无输出可显式指定 `--qos-profile sensor_data` 或 `--qos-reliability best_effort` |
+| `topic echo` 无输出 | 自定义订阅端用默认 RELIABLE，与 BEST_EFFORT 发布端不兼容 | CLI 工具默认 `sensor_data`（= BEST_EFFORT）已匹配；自写节点请使用 `rclcpp::SensorDataQoS()` |
 | `ros2 topic hz /scan --qos-reliability best_effort` 报错 | **参数不存在** | **Humble 版 `hz` 不支持任何 `--qos-*` 参数！** 直接用 `ros2 topic hz /scan`，它内部已硬编码 BEST_EFFORT 订阅 |
+| 执行 `ros2 launch` 后其余命令无反应 | launch 为前台阻塞进程 | 另开一个终端执行后续命令 |
 | `rqt_graph` 空白    | 未安装/未刷新     | 安装 `rqt_graph` 后刷新            |
 | 修改代码无效          | 未重新编译        | 指定包重新 build                     |
-| bag 无 `/scan`      | 录制 QoS 不匹配   | 使用 QoS 覆盖文件                    |
+| bag 无 `/scan`      | 录制 QoS 不匹配   | 加 `--qos-profile-overrides-path scan_qos.yaml`（`reliability: best_effort`） |
+| bag 无 `/odom`      | 底盘节点未启动     | 先执行 `ros2 launch yhs_can_control yhs_can_control.launch.py use_tf:=true` |
 
 ---
 
